@@ -46,7 +46,7 @@ export const pageData = {
   },
   'how-to-reach': {
     title: 'How to Reach',
-    intro: 'The conference venue is at Symbiosis International University, Lavale, Pune, Maharashtra.',
+    intro: 'Plan your trip to the SYMHEALTH venue at Symbiosis International University in Lavale, Pune.',
     sections: [
       { title: 'Venue address', body: 'Symbiosis International University, Lavale, Pune 412115, Maharashtra, India.' },
       { title: 'Plan a route', body: 'Open the campus location in your preferred map app to plan a route from your current location.', link: 'https://www.google.com/maps/search/?api=1&query=Symbiosis+International+University+Lavale+Pune', linkLabel: 'Open campus directions' },

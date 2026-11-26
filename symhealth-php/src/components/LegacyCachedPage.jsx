@@ -41,8 +41,13 @@ function normalizeScheduleTables(root) {
         const label = sessionHeading.querySelector('strong');
         if (label) label.textContent = 'Sessions & Speakers';
         speakersHeading.remove();
-        timeHeading.removeAttribute('style');
-        sessionHeading.removeAttribute('style');
+        [timeHeading, sessionHeading].forEach((cell) => {
+          const heading = root.ownerDocument.createElement('th');
+          heading.scope = 'col';
+          heading.colSpan = cell.colSpan;
+          while (cell.firstChild) heading.append(cell.firstChild);
+          cell.replaceWith(heading);
+        });
         table.createTHead().append(headerRow);
       }
     } else {
