@@ -67,11 +67,8 @@ export const pageData = {
   },
   'about-pune': {
     title: 'About Pune',
-    intro: 'Pune is the host city for SYMHEALTH 2026, with the conference campus located in Lavale.',
-    sections: [
-      { title: 'Explore Pune', body: 'Plan your time in Pune with current local information, transport updates and visitor guidance.', link: 'https://www.google.com/maps/search/places+to+visit+in+Pune', linkLabel: 'Explore places in Pune' },
-      { title: 'Campus location', body: 'The Lavale campus is in the Pune district. Check your route and travel time before departure.', link: 'https://www.google.com/maps/search/?api=1&query=Symbiosis+International+University+Lavale+Pune', linkLabel: 'Find the campus' },
-    ],
+    intro: 'Discover Pune, a cultural and educational hub in Maharashtra set against the foothills of the Sahyadri range.',
+    sections: [],
   },
   faq: {
     title: 'Frequently Asked Questions',

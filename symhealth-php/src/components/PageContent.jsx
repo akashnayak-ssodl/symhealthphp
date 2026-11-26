@@ -64,7 +64,7 @@ export default function PageContent({ slug, page, children }) {
   return (
     <>
       <PageHero title={page.title} className={slug === 'schedule' ? 'page-banner--schedule' : ''} />
-      <div className={`page-content${slug === 'schedule' || slug === 'how-to-reach' || slug === 'venue' ? ` page-content--${slug}` : ''}`}>
+      <div className={`page-content${slug === 'schedule' || slug === 'how-to-reach' || slug === 'venue' || slug === 'about-pune' ? ` page-content--${slug}` : ''}`}>
         <div className="container page-layout">
           <aside className="page-aside">
             <span className="eyebrow">In this section</span>
