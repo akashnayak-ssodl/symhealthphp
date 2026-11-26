@@ -62,11 +62,8 @@ export const pageData = {
   },
   'where-to-stay': {
     title: 'Where to Stay',
-    intro: 'The conference venue is in Lavale, Pune. Accommodation availability and rates change, so confirm directly with providers before booking.',
-    sections: [
-      { title: 'Search nearby accommodation', body: 'Use a current map or booking service to compare lodging around Lavale and Pune. Confirm travel time to the campus and the cancellation policy before booking.', link: 'https://www.google.com/maps/search/hotels+near+Symbiosis+International+University+Lavale+Pune', linkLabel: 'Search hotels near the campus' },
-      { title: 'Need help?', body: 'Contact the conference team for any accommodation guidance that may still be available.' },
-    ],
+    intro: 'The official SYMHEALTH 2026 site showed these on-campus room examples. The conference has concluded, so availability and rates are no longer current.',
+    sections: [],
   },
   'about-pune': {
     title: 'About Pune',
