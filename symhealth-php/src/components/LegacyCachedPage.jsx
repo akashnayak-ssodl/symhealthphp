@@ -29,7 +29,72 @@ const localRoutes = new Set([
   'where-to-stay',
 ]);
 
-function extractSafeContent(source) {
+function normalizeScheduleTables(root) {
+  const tables = [...root.querySelectorAll('.table-responsive table')];
+
+  tables.forEach((table, tableIndex) => {
+    if (tableIndex === 0) {
+      const headerRow = table.rows[0];
+      if (headerRow?.cells.length === 3) {
+        const [timeHeading, sessionHeading, speakersHeading] = headerRow.cells;
+        sessionHeading.colSpan = 6;
+        const label = sessionHeading.querySelector('strong');
+        if (label) label.textContent = 'Sessions & Speakers';
+        speakersHeading.remove();
+        timeHeading.removeAttribute('style');
+        sessionHeading.removeAttribute('style');
+        table.createTHead().append(headerRow);
+      }
+    } else {
+      const head = table.createTHead();
+      const headerRow = head.insertRow();
+      const timeHeading = root.ownerDocument.createElement('th');
+      const sessionHeading = root.ownerDocument.createElement('th');
+      sessionHeading.colSpan = 6;
+      headerRow.append(timeHeading, sessionHeading);
+      [[timeHeading, 'Time'], [sessionHeading, 'Sessions & Speakers']].forEach(([cell, text]) => {
+        const label = root.ownerDocument.createElement('strong');
+        label.textContent = text;
+        cell.scope = 'col';
+        cell.append(label);
+      });
+    }
+
+    [...table.rows].forEach((row) => {
+      if (row.parentElement === table.tHead) return;
+
+      const cells = [...row.cells];
+      cells.forEach((cell) => {
+        if (cell.colSpan === 5) cell.colSpan = 6;
+      });
+
+      if (cells.length === 4 && cells.slice(1).every((cell) => cell.colSpan === 1)) {
+        cells.slice(1).forEach((cell) => { cell.colSpan = 2; });
+      } else if (cells.length === 3 && cells[1].colSpan === 2 && cells[2].colSpan === 2) {
+        cells[1].colSpan = 3;
+        cells[2].colSpan = 3;
+      } else if (cells.length === 3 && !cells[0].textContent.trim() && cells[1].colSpan === 2 && cells[2].colSpan === 1) {
+        cells[1].colSpan = 3;
+        cells[2].colSpan = 3;
+      }
+
+      const labels = cells.slice(1).map((cell) => cell.textContent.trim().replace(/\s+/g, ' '));
+      if (labels.length === 3 && labels.every((label) => /^track\s*-/i.test(label))) {
+        row.classList.add('schedule-track-headings');
+      } else if (labels.length >= 2 && labels.every((label) => /^(moringa auditorium|smcw lecture hall)/i.test(label))) {
+        row.classList.add('schedule-track-headings');
+      } else if (labels.length === 1 && /^(pre-conference symposium|conference \(parallel sessions\)|parallel sessions)/i.test(labels[0])) {
+        row.classList.add('schedule-section-row');
+      }
+    });
+
+    [...table.tBodies].forEach((body) => {
+      if (!body.rows.length) body.remove();
+    });
+  });
+}
+
+function extractSafeContent(source, slug) {
   const document = new DOMParser().parseFromString(source, 'text/html');
   document.querySelectorAll('script, style, noscript, link, meta, nav, header, footer, button, object, embed').forEach((node) => node.remove());
   document.querySelectorAll('[class], [id]').forEach((node) => {
@@ -103,17 +168,18 @@ function extractSafeContent(source) {
     }
   });
 
+  if (slug === 'schedule') normalizeScheduleTables(root);
   return root.innerHTML;
 }
 
 export default function LegacyCachedPage({ slug, html }) {
   const [formStatus, setFormStatus] = useState('');
   const page = pageData[slug];
-  const content = extractSafeContent(html);
+  const content = extractSafeContent(html, slug);
 
   return (
     <PageContent slug={slug} page={{ ...page, sections: [] }}>
-      <div className="legacy-content" onSubmit={(event) => { event.preventDefault(); setFormStatus('This archived form is no longer active. Please contact the conference team by email.'); }} dangerouslySetInnerHTML={{ __html: content }} />
+      <div className={`legacy-content${slug === 'schedule' ? ' legacy-content--schedule' : ''}`} onSubmit={(event) => { event.preventDefault(); setFormStatus('This archived form is no longer active. Please contact the conference team by email.'); }} dangerouslySetInnerHTML={{ __html: content }} />
       {formStatus && <p className="legacy-form-status" role="status">{formStatus}</p>}
     </PageContent>
   );

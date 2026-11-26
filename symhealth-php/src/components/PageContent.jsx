@@ -4,9 +4,9 @@ import { eventLogo } from '../data.js';
 import CampusGallery from './CampusGallery.jsx';
 import SmartLink from './SmartLink.jsx';
 
-export function PageHero({ title }) {
+export function PageHero({ title, className = '' }) {
   return (
-    <section className="page-banner">
+    <section className={`page-banner${className ? ` ${className}` : ''}`}>
       <div className="container">
         <div className="breadcrumbs"><SmartLink to="/">Home</SmartLink><span aria-hidden="true">/</span><span>{title}</span></div>
         <span className="eyebrow">SYMHEALTH 2026</span>
@@ -63,8 +63,8 @@ function FaqContent() {
 export default function PageContent({ slug, page, children }) {
   return (
     <>
-      <PageHero title={page.title} />
-      <div className="page-content">
+      <PageHero title={page.title} className={slug === 'schedule' ? 'page-banner--schedule' : ''} />
+      <div className={`page-content${slug === 'schedule' ? ' page-content--schedule' : ''}`}>
         <div className="container page-layout">
           <aside className="page-aside">
             <span className="eyebrow">In this section</span>
