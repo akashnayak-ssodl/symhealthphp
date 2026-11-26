@@ -23,7 +23,37 @@ function FaqContent() {
       {faqItems.map((item, index) => (
         <details className="faq-item" key={item.question} open={index === 0}>
           <summary><span>{item.question}</span><span className="faq-plus" aria-hidden="true">+</span></summary>
-          <p>{item.answer}</p>
+          <div className="faq-answer">
+            <p>{item.answer}</p>
+            {item.bullets && (
+              <ul>
+                {item.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+              </ul>
+            )}
+            {item.tracks && (
+              <div className="faq-table-wrap">
+                <table className="faq-tracks-table">
+                  <caption>Pre-conference symposium track topics</caption>
+                  <thead>
+                    <tr>{item.tracks.headers.map((header) => <th scope="col" key={header}>{header}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {item.tracks.rows.map((row) => (
+                      <tr key={row[0]}>
+                        {row.map((topic) => <td key={topic}>{topic}</td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            {item.links && (
+              <div className="faq-answer-links">
+                <span>Related information:</span>
+                {item.links.map((link) => <SmartLink className="faq-answer-link" to={link.to} key={link.to}>{link.label}</SmartLink>)}
+              </div>
+            )}
+          </div>
         </details>
       ))}
     </div>

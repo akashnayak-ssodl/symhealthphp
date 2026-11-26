@@ -78,7 +78,7 @@ export const pageData = {
   },
   faq: {
     title: 'Frequently Asked Questions',
-    intro: 'Quick answers about the conference, venue and the information available in this offline site.',
+    intro: 'These answers summarize the official SYMHEALTH 2026 FAQ. The event has concluded, so registration, accommodation and travel details below are historical and may no longer be current.',
     sections: [],
   },
   speaker_profile: {
@@ -290,9 +290,112 @@ export const reports = [
 ];
 
 export const faqItems = [
-  { question: 'When and where was SYMHEALTH 2026 held?', answer: 'The conference took place on 17–18 April 2026 at Symbiosis International University, Lavale, Pune.' },
-  { question: 'Can I still submit an abstract or register?', answer: 'No. The conference dates and submission deadlines have passed, and this static website does not accept registrations or submissions.' },
-  { question: 'How can I find the campus?', answer: 'The venue is Symbiosis International University, Lavale, Pune 412115. Use the Venue or How to Reach pages to open directions.' },
-  { question: 'Where can I find the exact registration fee or detailed session schedule?', answer: 'Those details are not present in the offline project files. Contact the organizers for archived information; older schedules or fees may no longer be accurate.' },
-  { question: 'Who can I contact?', answer: 'Email symhealthregistration@siu.edu.in or call +91-88888-92258. The listed contact hours are 9 am to 4 pm IST.' },
+  {
+    question: 'How did attendees register for SYMHEALTH 2026?',
+    answer: 'The official FAQ described registration as an online process. Registration for the 2026 event is now closed.',
+    links: [
+      { label: 'Registration guidelines', to: '/registration-guidelines' },
+      { label: 'Registration fees', to: '/registration-fees' },
+    ],
+  },
+  {
+    question: 'What did the registration fee cover?',
+    answer: 'The published fee covered the two-day conference, a conference kit, tea, snacks and lunch, plus a participation certificate and an e-certificate. The networking dinner required separate registration for delegates not staying in campus accommodation.',
+  },
+  {
+    question: 'Was on-site registration available, and where was the desk?',
+    answer: 'The official FAQ directed attendees to the registration desk at the entrance of Symbiosis Medical College for Women (SMCW), near Suvarndwar in Lavale, Pune. This information applied to the 2026 event.',
+  },
+  {
+    question: 'What were the conference highlights?',
+    answer: 'The official FAQ highlighted:',
+    bullets: [
+      'National and international speakers, with interactive expert sessions.',
+      'Oral and poster presentations by delegates.',
+      'Networking with healthcare experts and more than 600 participants.',
+      'The campus setting and recreational and wellness facilities for resident delegates.',
+    ],
+  },
+  {
+    question: 'Did pre-conference symposium attendees receive a separate certificate?',
+    answer: 'Yes. A separate participation certificate was planned for the pre-conference symposium.',
+  },
+  {
+    question: 'What sessions were offered in the pre-conference symposium?',
+    answer: 'Delegates were asked to choose one of three parallel tracks. The official schedule covered these topics:',
+    tracks: {
+      headers: [
+        'Track I · SMCW Lecture Hall 1',
+        'Track II · SMCW Lecture Hall 2',
+        'Track III · SMCW Lecture Hall 3',
+      ],
+      rows: [
+        [
+          'New models of healthcare beyond beds and buildings',
+          'Smart food processing for precision nutrition',
+          'Governance, accountability and bias in predictive models',
+        ],
+        [
+          'Balancing healthcare efficiency with compassionate leadership',
+          'Indian nutraceuticals and functional foods',
+          'Econometric approaches to predicting drug safety',
+        ],
+        [
+          'Energy efficiency and intelligent waste management in healthcare facilities',
+          'Using Indian microbiome data in personalized nutrition',
+          'Advances in drug safety and pharmacovigilance',
+        ],
+        [
+          'Environmentally responsible hospital practices and certifications',
+          'Indian herbal bioactives for gut and immune health',
+          'Technology to improve clinical-trial efficiency',
+        ],
+      ],
+    },
+    links: [{ label: 'Conference schedule', to: '/schedule' }],
+  },
+  {
+    question: 'Was SYMHEALTH 2026 accredited by a professional organization?',
+    answer: 'The official FAQ stated that accreditation by the Maharashtra Medical Council was planned.',
+  },
+  {
+    question: 'Where was the conference held, and how could delegates travel there?',
+    answer: 'The conference was held at Symbiosis International (Deemed University), Lavale Campus. Both conference days were scheduled at the Lavale Hill Base campus. The FAQ listed these travel options:',
+    bullets: [
+      'Private or shared auto-rickshaws.',
+      'Pune Municipal Corporation public buses.',
+      'OLA or UBER auto-rickshaws and cabs.',
+      'Transport between delegate accommodation and the venue on both days.',
+    ],
+    links: [{ label: 'How to reach the campus', to: '/how-to-reach' }],
+  },
+  {
+    question: 'Was accommodation available at the venue?',
+    answer: 'The official FAQ described limited, first-come, first-served non-AC rooms with basic amenities at the venue. Availability and charges were provided on these pages at the time:',
+    links: [
+      { label: 'Where to stay', to: '/where-to-stay' },
+      { label: 'Registration fees', to: '/registration-fees' },
+    ],
+  },
+  {
+    question: 'Could delegates request accommodation on arrival?',
+    answer: 'The FAQ said non-AC rooms could be allocated on the spot, subject to availability and on a first-come, first-served basis.',
+  },
+  {
+    question: 'What recreation and wellness facilities were available?',
+    answer: 'The FAQ listed facilities at the Lavale Hill Top campus for registered delegates staying in campus accommodation:',
+    bullets: ['Squash', 'Table tennis', 'Pool table', 'Carom', 'Chess', 'Selfie point'],
+  },
+  {
+    question: 'Was there a general store near the conference venues?',
+    answer: 'The FAQ listed a store near Chamomile student hostel at Lavale Hill Base and another near the mess at Lavale Hill Top campus.',
+  },
+  {
+    question: 'Could registered delegates use campus Wi-Fi?',
+    answer: 'Yes. The FAQ said Wi-Fi was free for registered delegates, with the network name and password provided on the registration ID card.',
+  },
+  {
+    question: 'Was parking available for attendees driving themselves?',
+    answer: 'Yes. The FAQ listed parking at the Lavale Hill Base campus.',
+  },
 ];
