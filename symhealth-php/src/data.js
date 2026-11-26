@@ -54,7 +54,7 @@ export const pageData = {
   },
   venue: {
     title: 'Venue',
-    intro: 'SYMHEALTH 2026 was hosted at Symbiosis International University, Lavale, Pune.',
+    intro: 'Explore the Lavale campus that hosted SYMHEALTH 2026, including its academic and visitor facilities.',
     sections: [
       { title: 'Symbiosis Lavale campus', body: 'Symbiosis International University, Lavale, Pune 412115, Maharashtra, India.' },
       { title: 'Map and directions', body: 'Use the campus map link to view the location and plan your journey.', link: 'https://www.google.com/maps/search/?api=1&query=Symbiosis+International+University+Lavale+Pune', linkLabel: 'View on Google Maps' },
